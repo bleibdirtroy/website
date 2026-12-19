@@ -31,7 +31,8 @@
     "ctaTitle": "Lust auf Austausch?",
     "ctaText": "Ob Projektidee, Frage zu einem meiner Projekte oder einfach Hallo sagen — ich freue mich auf deine Nachricht.",
     "ctaButton": "E-Mail schreiben",
-    "marquee": "Software Engineering|CI/CD|Flutter|TypeScript|Self-Hosting|Kubismus|Code mit Haltung"
+    "marquee": "Software Engineering;CI/CD;Flutter;TypeScript;Self-Hosting;Kubismus;Code mit Haltung",
+    "marquee2": "Bruchglas;Collage;Duotone;Papier & Tinte;Form und Fläche;Kante zeigt Haltung"
   },
   "about": {
     "timelineTitle": "Werdegang"

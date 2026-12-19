@@ -21,7 +21,7 @@ useSeoMeta({
 
 <template>
   <div v-if="doc" class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-    <SectionHeading :title="doc.title" :description="doc.description" />
+    <SectionHeading :title="doc.title" :description="doc.description" as="h1" />
 
     <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 [&>*:nth-child(odd)]:rotate-[-0.5deg] [&>*:nth-child(even)]:rotate-[0.5deg]">
       <UCard

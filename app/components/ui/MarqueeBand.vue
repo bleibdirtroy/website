@@ -15,7 +15,7 @@ withDefaults(defineProps<{
 
 <template>
   <div
-    class="marquee-band overflow-hidden border-y-2 border-ink py-3"
+    class="marquee-band relative overflow-hidden border-y-2 border-ink py-3"
     :class="tone === 'ochre' ? 'bg-ochre' : tone === 'terracotta' ? 'bg-terracotta' : 'bg-cubist'"
     aria-hidden="true"
   >

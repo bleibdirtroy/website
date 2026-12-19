@@ -36,7 +36,7 @@ watch(() => route.path, () => {
           v-for="item in navItems"
           :key="item.name"
           :to="localePath({ name: item.name })"
-          class="px-3 py-2 font-display text-sm font-bold uppercase tracking-wide transition-colors hover:text-ochre"
+          class="whitespace-nowrap px-3 py-2 font-display text-sm font-bold uppercase tracking-wide transition-colors hover:text-ochre"
           :class="isActive(item.name) ? 'text-ochre underline decoration-2 underline-offset-8' : 'text-default'"
         >
           {{ t(item.label) }}

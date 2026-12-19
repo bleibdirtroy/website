@@ -130,6 +130,18 @@ den Splittern lesen sich als tiefe Bruchlinien (echtes Bruchglas).
   h1, h2, h3, h4 {
     @apply font-display;
   }
+
+  /* Verspielte Auswahlfarbe und kräftiger Fokus-Ring (Plakat-Optik).
+     Im Normalmodus ueberschreibt der Block unten beides wieder sachlich. */
+  ::selection {
+    background: var(--color-ochre);
+    color: var(--color-on-accent);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ochre);
+    outline-offset: 2px;
+  }
 }
 
 /* Scroll-Reveal OHNE JavaScript (Tailwind-First: einzige Animation-CSS neben Tokens).
@@ -170,6 +182,20 @@ den Splittern lesen sich als tiefe Bruchlinien (echtes Bruchglas).
         scale: 1 1;
       }
     }
+  }
+}
+
+/* Druck: Reveal-Animationen abschalten. Ohne diesen Guard bleiben Inhalte
+   unter dem Falz auf opacity 0 unsichtbar (view()-Timeline kennt beim
+   Drucken keinen Scrollfortschritt) — z.B. waere der ContactCta beim
+   Ausdruck der Startseite leer. */
+@media print {
+  [data-reveal],
+  [data-reveal-line] {
+    animation: none !important;
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
   }
 }
 
@@ -288,10 +314,34 @@ den Splittern lesen sich als tiefe Bruchlinien (echtes Bruchglas).
 .normal-mode .marquee-band,
 .normal-mode .facet-decor,
 .normal-mode .facet-strip,
+.normal-mode .geo-confetti,
 .normal-mode .portrait-lines,
 .normal-mode .portrait-float,
 .normal-mode .cubist-portrait::before {
   display: none;
+}
+
+/* Collage-Chips der Hero-Headline zurueck zu nacktem Text.
+   color noetig: die Akzent-Chips tragen text-on-accent (hell), das ohne
+   Chip-Hintergrund auf hellem Grund unsichtbar waere. */
+.normal-mode .word-chip {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  color: var(--color-ink);
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Auswahlfarbe und Fokus-Ring sachlich */
+.normal-mode ::selection {
+  background: #BFDBFE;
+  color: #1F2937;
+}
+
+.normal-mode :focus-visible {
+  outline: 2px solid #2563EB;
+  outline-offset: 1px;
 }
 
 /* Portrait: ein ruhiges, gerahmtes Foto statt Facetten */
@@ -301,9 +351,11 @@ den Splittern lesen sich als tiefe Bruchlinien (echtes Bruchglas).
 
 .normal-mode .portrait-shard:first-of-type {
   display: block;
-  clip-path: none;
-  filter: none;
-  background-blend-mode: normal;
+  /* !important noetig: clip-path/filter/blend stehen als Inline-Styles
+     an den Splittern und schlagen sonst jede Selektor-Spezifitaet. */
+  clip-path: none !important;
+  filter: none !important;
+  background-blend-mode: normal !important;
   rotate: none;
   translate: none;
 }
@@ -340,6 +392,12 @@ den Splittern lesen sich als tiefe Bruchlinien (echtes Bruchglas).
   text-transform: none;
 }
 
+/* Kontur-Schrift des Headline-Worts wieder als normale Fylle */
+.normal-mode .text-transparent {
+  color: var(--color-ink);
+  -webkit-text-stroke: 0;
+}
+
 .normal-mode .font-display,
 .normal-mode :is(h1, h2, h3, h4) {
   font-family: var(--font-sans);
@@ -362,8 +420,10 @@ den Splittern lesen sich als tiefe Bruchlinien (echtes Bruchglas).
   border-color: var(--ui-border);
 }
 
-/* Leinwand ohne Schraffur, Timeline mit gerader Linie */
-.normal-mode .cubist-canvas {
+/* Leinwand ohne Schraffur, Timeline mit gerader Linie.
+   Achtung: .cubist-canvas und .normal-mode stehen am SELBEN Element
+   (Layout-Div) — deshalb Compound-Selektor ohne Leerzeichen. */
+.normal-mode.cubist-canvas {
   background-image: none;
 }
 

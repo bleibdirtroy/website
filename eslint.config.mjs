@@ -5,9 +5,10 @@ import withNuxt from './.nuxt/eslint.config.mjs'
 // Errors = müssen behoben werden. Warnings = sollen behoben werden, blockieren nicht.
 export default withNuxt(
   {
-    // Nicht lintbar: Skill-Dateien und Referenz-Material (z.B. Lebenslauf) sind
-    // nicht Teil des Website-Codes.
-    ignores: ['.agents/**', 'references/**'],
+    // Nicht lintbar: Skill-Dateien, Referenz-Material (z.B. Lebenslauf) und
+    // Testskripte (berichten bewusst per console.log) sind nicht Teil des
+    // Website-Codes.
+    ignores: ['.agents/**', 'references/**', 'test/**'],
   },
   {
     rules: {

@@ -3,7 +3,8 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <section class="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+  <section class="relative mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+    <GeoConfetti />
     <div
       data-reveal
       class="relative -rotate-2 overflow-hidden border-2 border-ink bg-terracotta px-6 py-12 text-center shadow-hard-lg transition-transform duration-300 hover:rotate-0 sm:px-12"

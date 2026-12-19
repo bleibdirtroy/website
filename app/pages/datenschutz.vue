@@ -22,7 +22,7 @@ useSeoMeta({
 
 <template>
   <article v-if="doc" class="mx-auto max-w-3xl px-4 py-16 sm:px-6">
-    <SectionHeading :title="doc.title" :description="doc.description" />
+    <SectionHeading :title="doc.title" :description="doc.description" as="h1" />
     <div class="content-body">
       <ContentRenderer :value="doc" />
     </div>

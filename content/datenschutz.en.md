@@ -27,7 +27,7 @@ The server log files are automatically deleted after a short period as soon as t
 
 **3. Cookies**
 
-This website only uses a technically necessary cookie (`i18n_locale`) that stores your selected language so that the site is displayed in your preferred language on your next visit. The legal basis is § 25 (2) no. 2 TDDDG in conjunction with Art. 6 (1) lit. f GDPR.
+This website only uses technically necessary cookies: `i18n_locale` stores your selected language so that the site is displayed in your preferred language on your next visit, and `normal-mode` stores your choice between art mode and normal mode. The legal basis is § 25 (2) no. 2 TDDDG in conjunction with Art. 6 (1) lit. f GDPR.
 
 No tracking, analytics or marketing cookies are used. A consent management tool (consent banner) is therefore not required.
 

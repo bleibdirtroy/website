@@ -6,6 +6,7 @@ const localePath = useLocalePath()
 <template>
   <section class="border-y-2 border-ink bg-paper-deep">
     <div class="relative mx-auto max-w-6xl overflow-hidden px-4 py-16 sm:px-6">
+      <GeoConfetti />
       <FacetShapes
         variant="shard"
         class="absolute -right-8 top-1/2 hidden w-40 -translate-y-1/2 rotate-12 opacity-60 lg:block"

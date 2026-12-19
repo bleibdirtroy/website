@@ -28,7 +28,7 @@ Die Server-Logfiles werden nach kurzer Frist automatisch gelöscht, sobald sie f
 
 **3. Cookies**
 
-Diese Website verwendet ausschließlich ein technisch notwendiges Cookie (`i18n_locale`), das deine gewählte Sprache speichert, damit die Seite bei deinem nächsten Besuch in der gewünschten Sprache angezeigt wird. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG i. V. m. Art. 6 Abs. 1 lit. f DSGVO.
+Diese Website verwendet ausschließlich technisch notwendige Cookies: `i18n_locale` speichert deine gewählte Sprache, damit die Seite bei deinem nächsten Besuch in der gewünschten Sprache angezeigt wird, und `normal-mode` speichert deine Wahl zwischen Art-Modus und Normalmodus. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG i. V. m. Art. 6 Abs. 1 lit. f DSGVO.
 
 Es werden keine Tracking-, Analyse- oder Marketing-Cookies eingesetzt. Eine Einwilligungsverwaltung (Consent-Banner) ist daher nicht erforderlich.
 

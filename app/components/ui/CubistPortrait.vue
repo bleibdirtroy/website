@@ -4,11 +4,17 @@
 // Splitter, gemeinsame Kanten sind deckungsgleich). Beim Auseinanderfliegen
 // entstehen so echte Fugen statt doppelter Bildbereiche; der dunkle
 // Riss-Grund (.cubist-portrait::before in main.css) laesst sie als tiefe
-// Bruchlinien wirken. Hover setzt die Splitter gestaffelt wieder zusammen.
+// Bruchlinien wirken.
 // Eigene Kunst im Stil des Kubismus, kein reproduziertes Werk.
 // Technik: alle Facetten teilen sich dasselbe Hintergrundbild (deckend
 // ausgerichtet), clip-path zerlegt es, CSS-Variablen steuern die Versetzung.
-// Ohne JS, SSR-sicher.
+// Zusammengefuegt wird gestaffelt auf zwei Wegen:
+// - Desktop (Hover-faehig): rein per CSS ueber group-hover (siehe Template).
+// - Touch-Geraete (hover: none): per Scroll-Fortschritt — je weiter das
+//   Portrait beim Scrollen ins Sichtfeld faehrt, desto mehr setzen sich die
+//   Splitter zusammen (CSS-Variable --assemble je Splitter, 0..1).
+//   Bei prefers-reduced-motion wird statisch das fertige Bild gezeigt.
+// SSR-sicher: die Scroll-Logik laeuft erst in onMounted (nur clientseitig).
 withDefaults(defineProps<{
   alt?: string
   src?: string
@@ -173,11 +179,67 @@ const shards: Shard[] = [
     blend: 'multiply',
   },
 ]
+
+// --- Scroll-gesteuertes Zusammenfuegen (nur Touch-Geraete) ---
+// Desktop mit Hover bleibt beim rein CSS-basierten group-hover (Template).
+const root = ref<HTMLElement | null>(null)
+// true, wenn die Splitter per Scroll-Fortschritt statt per Hover gesteuert
+// werden; schaltet die CSS-Transitions ab (direkte Scroll-Abbildung).
+const scrollControl = ref(false)
+// Deckkraft der Konturlinien im Scroll-Modus (0..1).
+const linesProgress = ref(0)
+
+let removeListeners: (() => void) | null = null
+
+onMounted(() => {
+  const el = root.value
+  if (!el) return
+  // Nur Geraete ohne Hover (Touch): Desktop behaelt das Hover-Verhalten.
+  if (!window.matchMedia('(hover: none)').matches) return
+
+  const shardEls = Array.from(el.querySelectorAll<HTMLElement>('.portrait-shard'))
+  scrollControl.value = true
+
+  // Reduced Motion: fertiges Bild statisch zeigen, keine Scroll-Animation.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    linesProgress.value = 1
+    shardEls.forEach((s) => s.style.setProperty('--assemble', '1'))
+    return
+  }
+
+  const update = () => {
+    const rect = el.getBoundingClientRect()
+    const vh = window.innerHeight
+    // Fortschritt 0..1: startet, wenn die Oberkante des Portraits bei 90 %
+    // der Viewport-Hoehe steht (gerade ins Bild gefahren), fertig bei 35 %.
+    const p = Math.min(1, Math.max(0, (vh * 0.9 - rect.top) / (vh * 0.55)))
+    shardEls.forEach((s) => {
+      // Gestaffelt wie beim Hover: Splitter mit groesserem Delay starten
+      // erst bei hoeherem Gesamtfortschritt.
+      const d = Number(s.dataset.delay ?? 0) / 410
+      const sp = Math.min(1, Math.max(0, (p - d * 0.35) / 0.65))
+      s.style.setProperty('--assemble', sp.toFixed(3))
+    })
+    linesProgress.value = p
+  }
+
+  update()
+  window.addEventListener('scroll', update, { passive: true })
+  window.addEventListener('resize', update, { passive: true })
+  removeListeners = () => {
+    window.removeEventListener('scroll', update)
+    window.removeEventListener('resize', update)
+  }
+})
+
+onBeforeUnmount(() => removeListeners?.())
+
 </script>
 
 <template>
   <div
-    class="cubist-portrait group relative aspect-square w-full"
+    ref="root"
+    class="cubist-portrait group relative aspect-square w-full [--shard-spread:0.45] sm:[--shard-spread:1]"
     role="img"
     :aria-label="alt"
   >
@@ -201,17 +263,25 @@ const shards: Shard[] = [
       v-for="shard in shards"
       :key="shard.id"
       aria-hidden="true"
-      class="portrait-shard absolute inset-0 rotate-[var(--shard-r)] translate-x-[var(--shard-x)] translate-y-[var(--shard-y)] bg-cover bg-center transition-transform duration-500 ease-out motion-safe:group-hover:translate-x-0 motion-safe:group-hover:translate-y-0 motion-safe:group-hover:rotate-0"
+      :data-delay="shard.delay"
+      class="portrait-shard absolute inset-0 rotate-[var(--shard-r)] translate-x-[var(--shard-x)] translate-y-[var(--shard-y)] bg-cover bg-center motion-safe:group-hover:translate-x-0 motion-safe:group-hover:translate-y-0 motion-safe:group-hover:rotate-0"
+      :class="scrollControl ? '' : 'transition-transform duration-500 ease-out'"
       :style="{
         backgroundImage: `url(${src})`,
         clipPath: shard.clip,
         filter: shard.filter,
         backgroundColor: shard.bg || 'transparent',
         backgroundBlendMode: shard.blend || 'normal',
-        transitionDelay: `${shard.delay}ms`,
-        '--shard-r': shard.rotate,
-        '--shard-x': shard.x,
-        '--shard-y': shard.y,
+        // Im Scroll-Modus keine Transition/Delay: der Fortschritt wird
+        // direkt aus der Scrollposition abgebildet.
+        transitionDelay: scrollControl ? '0ms' : `${shard.delay}ms`,
+        // Streuung ueber --shard-spread skalierbar (auf Mobile reduziert,
+        // damit die Splitter nicht aus dem Viewport fliegen). --assemble
+        // (0..1, nur per JS auf Touch-Geraeten gesetzt) fuehrt die Splitter
+        // zusammen; auf Desktop bleibt er 0 und group-hover uebernimmt.
+        '--shard-r': `calc(${shard.rotate} * var(--shard-spread, 1) * (1 - var(--assemble, 0)))`,
+        '--shard-x': `calc(${shard.x} * var(--shard-spread, 1) * (1 - var(--assemble, 0)))`,
+        '--shard-y': `calc(${shard.y} * var(--shard-spread, 1) * (1 - var(--assemble, 0)))`,
       }"
     />
 
@@ -219,6 +289,7 @@ const shards: Shard[] = [
          Splitter zusammengefuegt sind (dann liegen sie exakt auf den Kanten). -->
     <svg
       class="portrait-lines pointer-events-none absolute inset-0 h-full w-full opacity-0 transition-opacity duration-500 motion-safe:group-hover:opacity-100"
+      :style="scrollControl ? { opacity: linesProgress, transition: 'none' } : undefined"
       viewBox="0 0 100 100"
       preserveAspectRatio="none"
       aria-hidden="true"

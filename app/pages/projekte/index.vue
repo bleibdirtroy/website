@@ -33,7 +33,7 @@ useSeoMeta({
 
 <template>
   <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-    <SectionHeading :title="t('nav.projects')" />
+    <SectionHeading :title="t('nav.projects')" as="h1" />
     <ProjectFilter v-model="activeTag" :tags="tags" />
     <ProjectGrid :projects="filtered" />
   </div>
