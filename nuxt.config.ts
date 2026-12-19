@@ -27,6 +27,7 @@ export default defineNuxtConfig({
     families: [
       { name: 'Inter', provider: 'google' },
       { name: 'Space Grotesk', provider: 'google' },
+      { name: 'Caveat', provider: 'google' },
     ],
   },
 

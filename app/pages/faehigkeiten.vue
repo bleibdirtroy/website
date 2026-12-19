@@ -25,10 +25,11 @@ useSeoMeta({
 
     <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 [&>*:nth-child(odd)]:rotate-[-0.5deg] [&>*:nth-child(even)]:rotate-[0.5deg]">
       <UCard
-        v-for="category in doc.categories || []"
+        v-for="(category, index) in doc.categories || []"
         :key="category.name"
         data-reveal
         class="border-2 border-ink bg-paper shadow-hard-sm transition-shadow duration-200 hover:shadow-hard"
+        :class="index % 3 === 2 ? 'crosshatch' : ''"
       >
         <h2 class="font-display text-lg font-bold uppercase tracking-tight">{{ category.name }}</h2>
         <div class="mt-4 flex flex-wrap gap-2">

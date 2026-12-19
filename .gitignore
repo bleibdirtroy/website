@@ -18,6 +18,9 @@ logs
 .fleet
 .idea
 
+# Playwright-CLI Screenshots/Snapshots
+.playwright-cli/
+
 # Local env files
 .env
 .env.*

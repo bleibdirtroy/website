@@ -6,7 +6,7 @@ const { t } = useI18n()
   <section class="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
     <div
       data-reveal
-      class="relative -rotate-2 overflow-hidden border-2 border-ink bg-terracotta px-6 py-12 text-center shadow-hard-lg transition-transform duration-300 hover:rotate-0 sm:px-12"
+      class="torn-top torn-bottom paper-texture relative -rotate-2 border-2 border-ink bg-terracotta px-6 py-12 text-center shadow-hard-lg transition-transform duration-300 hover:rotate-0 sm:px-12"
     >
       <FacetShapes
         variant="shard"
@@ -24,7 +24,22 @@ const { t } = useI18n()
       <p class="relative mx-auto mt-3 max-w-xl text-on-accent/90">
         {{ t('home.ctaText') }}
       </p>
-      <MailButton :label="t('home.ctaButton')" size="lg" class="relative mt-6" />
+      <div class="relative mt-6 inline-block">
+        <MailButton :label="t('home.ctaButton')" size="lg" />
+        <!-- Bleistift-Pfeil, der von unten auf den Button zeigt -->
+        <DoodleArrow
+          variant="hook"
+          tone="paper"
+          class="absolute -bottom-12 -right-14 hidden h-10 w-14 -scale-y-100 lg:block"
+        />
+        <PencilNote
+          :text="t('home.ctaPencilNote')"
+          tone="on-accent"
+          size="sm"
+          rotate="right"
+          class="absolute -bottom-16 -right-24 hidden whitespace-nowrap lg:inline-block"
+        />
+      </div>
     </div>
   </section>
 </template>

@@ -2,9 +2,11 @@
 @import "@nuxt/ui";
 
 @theme {
-  /* Font-Pairing: Inter (Text) + Space Grotesk (Display/Ueberschriften) */
+  /* Font-Pairing: Inter (Text) + Space Grotesk (Display/Ueberschriften)
+     + Caveat (Bleistift-Annotationen, handschriftliche Notizen) */
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-pencil: "Caveat", "Segoe Script", cursive;
 
   /* Kubistische Palette (Komplett-Redesign, Wunsch von Adrian Dez. 2026):
      Papier-Toene, dunkles Ochre/Terracotta/Blau/Oliv mit Ink-Konturen.
@@ -124,6 +126,133 @@ den Splittern lesen sich als tiefe Bruchlinien (echtes Bruchglas).
     var(--color-ink) 0 3px,
     transparent 3px 9px
   );
+}
+
+/* === Kreative Bleistift-/Sketch-Utilities ===
+   Handgezeichnete Ästhetik: wellige Unterstreichungen, Kreuzschraffur,
+   Torn-Paper-Kanten, Sketch-Rahmen. Alle rein dekorativ, SSR-sicher. */
+
+/* Handgeschriebene Notiz-Schrift (Caveat) */
+@utility font-pencil {
+  font-family: var(--font-pencil);
+}
+
+/* Kreuzschraffur: diagonale Bleistift-Schraffur als Hintergrundmuster.
+   Zwei Richtungen uebereinander ergibt den klassischen Schraffur-Look. */
+@utility crosshatch {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      color-mix(in srgb, var(--color-ink) 8%, transparent) 0 1px,
+      transparent 1px 7px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      color-mix(in srgb, var(--color-ink) 8%, transparent) 0 1px,
+      transparent 1px 7px
+    );
+}
+
+@utility crosshatch-dense {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      color-mix(in srgb, var(--color-ink) 12%, transparent) 0 1px,
+      transparent 1px 5px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      color-mix(in srgb, var(--color-ink) 12%, transparent) 0 1px,
+      transparent 1px 5px
+    );
+}
+
+/* Nur eine Schraffur-Richtung (leichter, fuer grosse Flaechen) */
+@utility hatch-single {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--color-ink) 6%, transparent) 0 1px,
+    transparent 1px 8px
+  );
+}
+
+/* Torn-Paper-Kante oben: unregelmaessige Zacken wie ausgerissenes Papier.
+   Als ::before mit clip-path, damit der Inhalt unveraendert bleibt. */
+@utility torn-top {
+  position: relative;
+}
+
+@utility torn-bottom {
+  position: relative;
+}
+
+/* Sketch-Rahmen: unregelmaessige border-radius fuer handgezeichneten Look */
+@utility sketch-border {
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+}
+
+@utility sketch-border-sm {
+  border-radius: 125px 10px 115px 10px / 10px 115px 10px 125px;
+}
+
+/* Papier-Textur: feines Rauschen als Overlay (SVG noise) */
+@utility paper-texture {
+  position: relative;
+}
+
+/* Bleistift-Schatten: weicher, verwischter Schatten statt harter Kante */
+@utility shadow-pencil {
+  box-shadow: 2px 3px 8px color-mix(in srgb, var(--color-ink) 15%, transparent);
+}
+
+/* Torn-Paper-Kanten: unregelmaessige Zacken-Kanten wie ausgerissenes Papier.
+   Ueber clip-path polygon mit vielen unregelmaessigen Punkten. */
+.torn-top::before,
+.torn-bottom::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background: inherit;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.torn-top::before {
+  top: -11px;
+  clip-path: polygon(
+    0% 100%, 2% 30%, 5% 80%, 8% 20%, 12% 70%, 15% 10%, 19% 60%, 23% 25%,
+    27% 80%, 31% 15%, 35% 70%, 39% 30%, 43% 90%, 47% 20%, 51% 65%, 55% 10%,
+    59% 75%, 63% 25%, 67% 85%, 71% 15%, 75% 60%, 79% 30%, 83% 80%, 87% 20%,
+    91% 70%, 95% 10%, 98% 60%, 100% 100%
+  );
+}
+
+.torn-bottom::after {
+  bottom: -11px;
+  clip-path: polygon(
+    0% 0%, 2% 70%, 5% 20%, 8% 80%, 12% 30%, 15% 90%, 19% 40%, 23% 75%,
+    27% 20%, 31% 85%, 35% 30%, 39% 70%, 43% 10%, 47% 80%, 51% 35%, 55% 90%,
+    59% 25%, 63% 75%, 67% 15%, 71% 85%, 75% 40%, 79% 70%, 83% 20%, 87% 80%,
+    91% 30%, 95% 90%, 98% 40%, 100% 0%
+  );
+}
+
+/* Papier-Textur: feines SVG-Rauschen als Overlay fuer haptische Papier-Anmutung */
+.paper-texture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.4;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+.dark .paper-texture::after {
+  mix-blend-mode: screen;
+  opacity: 0.25;
 }
 
 @layer base {
@@ -294,6 +423,17 @@ den Splittern lesen sich als tiefe Bruchlinien (echtes Bruchglas).
   display: none;
 }
 
+/* Bleistift-Deko im Normalmodus ausblenden */
+.normal-mode .font-pencil {
+  font-family: var(--font-sans);
+}
+
+/* Alle handgezeichneten Deko-Elemente im Normalmodus verstecken.
+   Gemeinsame Klasse doodle-decor auf allen neuen Deko-Komponenten. */
+.normal-mode .doodle-decor {
+  display: none;
+}
+
 /* Portrait: ein ruhiges, gerahmtes Foto statt Facetten */
 .normal-mode .portrait-shard {
   display: none;
@@ -301,9 +441,13 @@ den Splittern lesen sich als tiefe Bruchlinien (echtes Bruchglas).
 
 .normal-mode .portrait-shard:first-of-type {
   display: block;
-  clip-path: none;
-  filter: none;
-  background-blend-mode: normal;
+  /* clip-path/filter/background-blend-mode stehen als Inline-Styles am
+     Splitter (Style-Binding in CubistPortrait.vue) und schlagen jede
+     Stylesheet-Regel — daher !important. */
+  clip-path: none !important;
+  filter: none !important;
+  background-blend-mode: normal !important;
+  background-color: transparent !important;
   rotate: none;
   translate: none;
 }
@@ -335,17 +479,19 @@ den Splittern lesen sich als tiefe Bruchlinien (echtes Bruchglas).
 }
 
 /* Ruhige Typografie: keine Versalien, keine Plakat-Schatten,
-   Textfont statt Displayfont */
+   Textfont statt Displayfont, keine Bleistift-Schrift */
 .normal-mode .uppercase {
   text-transform: none;
 }
 
 .normal-mode .font-display,
+.normal-mode .font-pencil,
 .normal-mode :is(h1, h2, h3, h4) {
   font-family: var(--font-sans);
 }
 
-.normal-mode :is(h1, h2, h3, h4) {
+.normal-mode :is(h1, h2, h3, h4),
+.normal-mode :is(h1, h2, h3, h4) * {
   text-shadow: none;
 }
 
@@ -362,13 +508,38 @@ den Splittern lesen sich als tiefe Bruchlinien (echtes Bruchglas).
   border-color: var(--ui-border);
 }
 
-/* Leinwand ohne Schraffur, Timeline mit gerader Linie */
-.normal-mode .cubist-canvas {
+/* Leinwand ohne Schraffur, Timeline mit gerader Linie.
+   .cubist-canvas und .normal-mode stehen am Layout auf demselben Element,
+   daher braucht es zusaetzlich den Selektor ohne Nachfahren-Kombinator. */
+.normal-mode .cubist-canvas,
+.normal-mode.cubist-canvas {
   background-image: none;
 }
 
 .normal-mode .line-zigzag {
   background: color-mix(in srgb, var(--color-ink) 25%, transparent);
+}
+
+/* Kreative Utilities im Normalmodus entschaerfen */
+.normal-mode :is(.crosshatch, .crosshatch-dense, .hatch-single) {
+  background-image: none;
+}
+
+.normal-mode :is(.torn-top, .torn-bottom)::before,
+.normal-mode :is(.torn-top, .torn-bottom)::after {
+  display: none;
+}
+
+.normal-mode .paper-texture::after {
+  display: none;
+}
+
+.normal-mode :is(.sketch-border, .sketch-border-sm) {
+  border-radius: 0.375rem;
+}
+
+.normal-mode .shadow-pencil {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 4px 12px rgb(0 0 0 / 0.08);
 }
 
 /* === Modusschalter: Stil-Vorschau auf den Ziel-Modus ===

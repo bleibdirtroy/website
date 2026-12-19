@@ -36,10 +36,26 @@ watch(() => route.path, () => {
           v-for="item in navItems"
           :key="item.name"
           :to="localePath({ name: item.name })"
-          class="px-3 py-2 font-display text-sm font-bold uppercase tracking-wide transition-colors hover:text-ochre"
-          :class="isActive(item.name) ? 'text-ochre underline decoration-2 underline-offset-8' : 'text-default'"
+          class="relative px-3 py-2 font-display text-sm font-bold uppercase tracking-wide transition-colors hover:text-ochre"
+          :class="isActive(item.name) ? 'text-ochre' : 'text-default'"
         >
           {{ t(item.label) }}
+          <!-- Handgezeichnete Unterstreichung für aktiven Link -->
+          <svg
+            v-if="isActive(item.name)"
+            viewBox="0 0 100 8"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            class="doodle-decor pointer-events-none absolute -bottom-0.5 left-2 right-2 h-2 w-[calc(100%-1rem)]"
+          >
+            <path
+              d="M2,5 Q15,1 30,5 T60,4 T85,5 T98,4"
+              stroke="var(--color-ochre)"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              fill="none"
+            />
+          </svg>
         </NuxtLink>
       </nav>
 

@@ -25,14 +25,29 @@ useSeoMeta({
 
     <ol class="space-y-6 [&>*:nth-child(odd)]:rotate-[-0.5deg] [&>*:nth-child(even)]:rotate-[0.5deg]">
       <li
-        v-for="item in doc.items || []"
+        v-for="(item, index) in doc.items || []"
         :key="item.title"
         data-reveal
-        class="border-2 border-ink bg-paper p-6 shadow-hard-sm transition-shadow duration-200 hover:shadow-hard"
+        class="relative border-2 border-ink bg-paper p-6 shadow-hard-sm transition-shadow duration-200 hover:shadow-hard"
       >
+        <!-- Abwechselnde Doodle-Sterne als Erfolgs-Marker -->
+        <DoodleStar
+          v-if="index % 2 === 0"
+          variant="star"
+          tone="ochre"
+          class="absolute -right-3 -top-3 h-8 w-8 rotate-12"
+        />
+        <DoodleStar
+          v-else
+          variant="burst"
+          tone="terracotta"
+          class="absolute -right-3 -top-3 h-8 w-8 -rotate-6"
+        />
         <div class="flex items-baseline justify-between gap-4">
           <h2 class="font-display text-xl font-bold uppercase tracking-tight">{{ item.title }}</h2>
-          <span class="shrink-0 -rotate-2 border-2 border-ink bg-ochre px-2 py-0.5 font-display text-xs font-bold text-on-accent">{{ item.date }}</span>
+          <span class="relative shrink-0 -rotate-2 px-1 font-pencil text-xl font-semibold text-ochre">{{ item.date }}
+            <SketchCircle variant="circle" tone="ochre" class="-inset-1" />
+          </span>
         </div>
         <p class="mt-2 text-muted">{{ item.text }}</p>
       </li>

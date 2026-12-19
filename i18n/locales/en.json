@@ -31,10 +31,15 @@
     "ctaTitle": "Want to get in touch?",
     "ctaText": "Whether it's a project idea, a question about one of my projects or just saying hi — I look forward to your message.",
     "ctaButton": "Write an email",
-    "marquee": "Software Engineering|CI/CD|Flutter|TypeScript|Self-Hosting|Cubism|Code with attitude"
+    "marquee": "Software Engineering|CI/CD|Flutter|TypeScript|Self-Hosting|Cubism|Code with attitude",
+    "heroPencilNote": "drop me a line!",
+    "heroPortraitNote": "that's me!",
+    "ctaPencilNote": "this way!",
+    "aboutPencilNote": "more →"
   },
   "about": {
-    "timelineTitle": "Career timeline"
+    "timelineTitle": "Career timeline",
+    "timelinePencilNote": "the common thread →"
   },
   "projects": {
     "pageDescription": "Projects from university, freelancing and my own development work — from OCR apps to IoT platforms.",
@@ -52,12 +57,14 @@
   "contact": {
     "emailButton": "Write an email",
     "emailHint": "Just drop me a line — I'd love to hear your ideas and will get back to you as soon as possible.",
-    "socialTitle": "Social media"
+    "socialTitle": "Social media",
+    "pencilNote": "looking forward!"
   },
   "footer": {
     "rights": "All rights reserved.",
     "imprint": "Imprint",
-    "privacy": "Privacy policy"
+    "privacy": "Privacy policy",
+    "signature": "drawn with love"
   },
   "error": {
     "title404": "Page not found",

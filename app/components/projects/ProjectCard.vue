@@ -14,11 +14,13 @@ const year = computed(() => {
 
 <template>
   <article class="relative flex h-full flex-col border-2 border-ink bg-paper shadow-hard transition-all duration-200 hover:scale-[1.02] hover:shadow-hard-lg">
+    <!-- Washi-Tape oben zur Befestigung -->
+    <TapeStrip tone="ochre" rotate="left" position="top-center" />
     <!-- Echige Facette in der Karten-Ecke -->
     <svg
       viewBox="0 0 40 40"
       aria-hidden="true"
-      class="pointer-events-none absolute right-0 top-0 z-10 h-10 w-10"
+      class="doodle-decor pointer-events-none absolute right-0 top-0 z-10 h-10 w-10"
     >
       <polygon points="40,0 40,40 0,0" fill="var(--color-ochre)" stroke="var(--color-ink)" stroke-width="2" />
     </svg>
@@ -47,8 +49,10 @@ const year = computed(() => {
           </h3>
           <span
             v-if="year"
-            class="shrink-0 -rotate-2 border-2 border-ink bg-terracotta px-2 py-0.5 font-display text-xs font-bold text-on-accent"
-          >{{ year }}</span>
+            class="relative shrink-0 -rotate-3 px-1 font-pencil text-2xl font-semibold text-terracotta"
+          >{{ year }}
+            <SketchCircle variant="ellipse" tone="terracotta" class="-inset-1" />
+          </span>
         </div>
 
         <p class="flex-1 text-sm text-muted">{{ project.description }}</p>

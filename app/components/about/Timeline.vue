@@ -23,8 +23,9 @@ defineProps<{
           class="absolute -left-[38px] top-1 h-4 w-4 rotate-45 border-2 border-ink bg-ochre"
           aria-hidden="true"
         />
-        <p class="inline-block -rotate-1 border-2 border-ink bg-ink px-2 py-0.5 font-display text-xs font-bold uppercase tracking-wider text-paper">
+        <p class="relative inline-block -rotate-2 px-1 font-pencil text-xl font-semibold text-ochre">
           {{ entry.period }}
+          <PencilUnderline variant="wave" tone="ochre" class="absolute -bottom-1 left-0 w-full" />
         </p>
         <h3 class="mt-2 font-display text-lg font-bold uppercase tracking-tight">{{ entry.title }}</h3>
         <p class="mt-2 text-muted">{{ entry.text }}</p>

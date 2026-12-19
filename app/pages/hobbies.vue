@@ -19,10 +19,11 @@ useSeoMeta({
 
     <div class="grid grid-cols-1 gap-6 md:grid-cols-3 [&>*:nth-child(odd)]:rotate-[-1deg] [&>*:nth-child(even)]:rotate-[1deg]">
       <UCard
-        v-for="item in doc.items || []"
+        v-for="(item, index) in doc.items || []"
         :key="item.name"
         data-reveal
         class="border-2 border-ink bg-paper shadow-hard-sm transition-shadow duration-200 hover:shadow-hard"
+        :class="index % 3 === 1 ? 'crosshatch' : ''"
       >
         <h2 class="font-display text-xl font-bold uppercase tracking-tight">{{ item.name }}</h2>
         <p class="mt-3 text-muted">{{ item.text }}</p>

@@ -31,10 +31,15 @@
     "ctaTitle": "Lust auf Austausch?",
     "ctaText": "Ob Projektidee, Frage zu einem meiner Projekte oder einfach Hallo sagen — ich freue mich auf deine Nachricht.",
     "ctaButton": "E-Mail schreiben",
-    "marquee": "Software Engineering|CI/CD|Flutter|TypeScript|Self-Hosting|Kubismus|Code mit Haltung"
+    "marquee": "Software Engineering|CI/CD|Flutter|TypeScript|Self-Hosting|Kubismus|Code mit Haltung",
+    "heroPencilNote": "schreib mir!",
+    "heroPortraitNote": "das bin ich!",
+    "ctaPencilNote": "hier entlang!",
+    "aboutPencilNote": "mehr dazu →"
   },
   "about": {
-    "timelineTitle": "Werdegang"
+    "timelineTitle": "Werdegang",
+    "timelinePencilNote": "der rote Faden →"
   },
   "projects": {
     "pageDescription": "Projekte aus Studium, Freelancing und eigener Entwicklung — von OCR-Apps bis IoT-Plattformen.",
@@ -52,12 +57,14 @@
   "contact": {
     "emailButton": "E-Mail schreiben",
     "emailHint": "Schreib mir einfach eine Nachricht — ich freue mich auf deine Ideen und antworte so schnell wie möglich.",
-    "socialTitle": "Social Media"
+    "socialTitle": "Social Media",
+    "pencilNote": "freue mich!"
   },
   "footer": {
     "rights": "Alle Rechte vorbehalten.",
     "imprint": "Impressum",
-    "privacy": "Datenschutz"
+    "privacy": "Datenschutz",
+    "signature": "mit Liebe gezeichnet"
   },
   "error": {
     "title404": "Seite nicht gefunden",

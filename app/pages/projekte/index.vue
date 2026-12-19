@@ -32,7 +32,18 @@ useSeoMeta({
 </script>
 
 <template>
-  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+  <div class="relative mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <!-- Bleistift-Kritzelei als Deko -->
+    <FacetShapes
+      variant="scribble"
+      class="absolute -right-8 top-20 hidden w-32 rotate-12 opacity-40 lg:block"
+      aria-hidden="true"
+    />
+    <FacetShapes
+      variant="crosshatch"
+      class="absolute -left-10 bottom-20 hidden w-28 -rotate-6 opacity-50 lg:block"
+      aria-hidden="true"
+    />
     <SectionHeading :title="t('nav.projects')" />
     <ProjectFilter v-model="activeTag" :tags="tags" />
     <ProjectGrid :projects="filtered" />
