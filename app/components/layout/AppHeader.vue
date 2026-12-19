@@ -27,7 +27,7 @@ watch(() => route.path, () => {
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 border-b border-default bg-default/80 backdrop-blur">
+  <header class="sticky top-0 z-40 border-b-2 border-ink bg-paper">
     <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
       <AppLogo />
 
@@ -36,8 +36,8 @@ watch(() => route.path, () => {
           v-for="item in navItems"
           :key="item.name"
           :to="localePath({ name: item.name })"
-          class="rounded-md px-3 py-2 text-sm font-medium transition-colors hover:text-primary"
-          :class="isActive(item.name) ? 'text-primary' : 'text-muted'"
+          class="px-3 py-2 font-display text-sm font-bold uppercase tracking-wide transition-colors hover:text-ochre"
+          :class="isActive(item.name) ? 'text-ochre underline decoration-2 underline-offset-8' : 'text-default'"
         >
           {{ t(item.label) }}
         </NuxtLink>
@@ -59,13 +59,13 @@ watch(() => route.path, () => {
     </div>
 
     <!-- Mobile Navigation (einfaches Disclosure-Panel, tastaturbedienung ueber Button) -->
-    <nav v-if="open" class="border-t border-default px-4 py-3 lg:hidden" :aria-label="t('navigation')">
+    <nav v-if="open" class="border-t-2 border-ink bg-paper px-4 py-3 lg:hidden" :aria-label="t('navigation')">
       <NuxtLink
         v-for="item in navItems"
         :key="item.name"
         :to="localePath({ name: item.name })"
-        class="block rounded-md px-3 py-2 text-base font-medium"
-        :class="isActive(item.name) ? 'bg-elevated text-primary' : 'text-default'"
+        class="block px-3 py-2 font-display text-base font-bold uppercase tracking-wide"
+        :class="isActive(item.name) ? 'bg-paper-deep text-ochre' : 'text-default'"
       >
         {{ t(item.label) }}
       </NuxtLink>

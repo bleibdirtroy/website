@@ -23,9 +23,14 @@ useSeoMeta({
   <div v-if="doc" class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
     <SectionHeading :title="doc.title" :description="doc.description" />
 
-    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      <UCard v-for="category in doc.categories || []" :key="category.name" data-reveal>
-        <h2 class="text-lg font-semibold">{{ category.name }}</h2>
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 [&>*:nth-child(odd)]:rotate-[-0.5deg] [&>*:nth-child(even)]:rotate-[0.5deg]">
+      <UCard
+        v-for="category in doc.categories || []"
+        :key="category.name"
+        data-reveal
+        class="border-2 border-ink bg-paper shadow-hard-sm transition-shadow duration-200 hover:shadow-hard"
+      >
+        <h2 class="font-display text-lg font-bold uppercase tracking-tight">{{ category.name }}</h2>
         <div class="mt-4 flex flex-wrap gap-2">
           <SkillBadge v-for="skill in category.skills" :key="skill" :label="skill" />
         </div>

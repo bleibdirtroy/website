@@ -193,6 +193,8 @@ app/
 
 ## 4. Design-Richtlinien
 
+> **Änderung Dez. 2026 (Entscheidung 14, hat Vorrang vor 4.2/4.3):** Komplett-Redesign im **Kubismus-Stil** (Inspiration Picasso: geometrische Facetten, mehrere Perspektiven, kräftige Ink-Konturen, Kollagen-Optik). Umgesetzt als: kubistische Palette als CSS-Variablen in `main.css` (`--color-paper/-ink/-ochre/-terracotta/-cubist/-olive/-on-accent` inkl. `.dark`-Overrides), Nuxt-UI-Semantik (`--ui-*`) zentral darauf gemappt, `app.config.ts` primary `amber`/neutral `stone`, harte versetzte Schatten (`shadow-hard*`-Utilities), kantige Komponenten (rounded-none), schiefe Karten, Facetten-Dekor (`FacetShapes.vue`), fragmentiertes Portrait (`CubistPortrait.vue`) und Laufband (`MarqueeBand.vue`). Die Regeln 4.1 (Mobile First), 4.4 (max. 2 Fonts), 4.5 (Bilder) und 4.6 (Motion-Leitplanken inkl. Reduced Motion) gelten weiter; 4.2 (Anti-Slop) und 4.3 (Petrol-Startfarbe) sind durch diese Entscheidung ersetzt.
+
 ### 4.1 Mobile First (pflichtend)
 - **Alle Styles mobile-first schreiben**: Basis-Styles für kleine Screens, dann `sm:`, `md:`, `lg:`, `xl:` Breakpoints für größere.
 - Tailwind Breakpoints: `sm: 640px`, `md: 768px`, `lg: 1024px`, `xl: 1280px`, `2xl: 1536px`
@@ -452,3 +454,4 @@ Die Website ist fertig, wenn die folgenden Kriterien erfüllt sind. **Hinweis zu
 11. **Animationen**: Gewünscht sind **flüssige, polished, moderne Animationen** — zentral ein **scroll-animierter Zeitstrahl** für den Werdegang, dazu dezente Scroll-Eingänge und Hover-Übergänge. Leitplanken in 4.6 (Performance, Reduced Motion, SSR-Konformität, Anti-Slop).
 12. **Code-Qualität**: **ESLint ist installiert** (`@nuxt/eslint` + `eslint`, Scripts `npm run lint` / `npm run lint:fix`). Der Agent führt `npm run lint` nach jeder Phase aus und hinterlässt keine neuen Befunde (Details in Abschnitt 2).
 13. **Betriebsregeln**: Der Agent darf **nur `npm run lint`/`lint:fix` und read-only Kommandos** ausführen. **Keine Server starten/stoppen, keine Packages installieren, kein `npm run build`** — all das macht Adrian. Bei Bedarf (Package, Tool, Server-Test) gibt der Agent Bescheid statt selbst zu handeln. Vollständig in 7.0.
+14. **Design (Dez. 2026)**: **Komplett-Redesign im Kubismus-Stil** (Inspiration Picasso) — wild, künstlerisch, plakathaft. Eigene SVG/CSS-Kunst im Kubismus-Stil, keine reproduzierten Werke (Urheberrecht). Details und Vorrang-Regelung siehe Hinweis am Anfang von Abschnitt 4.

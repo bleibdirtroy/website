@@ -1,10 +1,22 @@
 export default defineAppConfig({
   // ZENTRALE STELLE fuer das Farbschema: primary aendern = komplettes Schema aendert sich.
-  // Start: Petrol/Blau (teal). Neutrale Farbe: slate.
+  // Kubistisches Redesign (Adrian, Dez. 2026): Amber (= Ochre) als Primaerfarbe,
+  // Stone (= warmes Grau) als Neutralton. Die kubistische Palette (Papier, Ink,
+  // Terracotta, Blau, Oliv) liegt als CSS-Variablen in app/assets/css/main.css.
   ui: {
     colors: {
-      primary: 'teal',
-      neutral: 'slate',
+      primary: 'amber',
+      neutral: 'stone',
+    },
+    // Kantige Plakat-Optik statt rund-glättender Standard-Optik:
+    button: {
+      base: 'rounded-none font-display font-bold uppercase tracking-wider',
+    },
+    badge: {
+      base: 'rounded-none font-display font-bold uppercase tracking-wide',
+    },
+    card: {
+      root: 'rounded-none',
     },
   },
 

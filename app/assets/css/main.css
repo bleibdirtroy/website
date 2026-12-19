@@ -5,6 +5,90 @@
   /* Font-Pairing: Inter (Text) + Space Grotesk (Display/Ueberschriften) */
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Kubistische Palette (Komplett-Redesign, Wunsch von Adrian Dez. 2026):
+     Papier-Toene, dunkles Ochre/Terracotta/Blau/Oliv mit Ink-Konturen.
+     Im Dark Mode kehren sich die Verhaeltnisse um: Akzente werden hell,
+     Papier wird tiefbraun. --color-on-accent ist die Textfarbe AUF Akzent-
+     flaechen (hell im Light Mode, dunkel im Dark Mode). */
+  --color-paper: #F3EBD8;
+  --color-paper-deep: #E7DCC3;
+  --color-ink: #211A15;
+  --color-ochre: #B45309;
+  --color-terracotta: #9A3F1F;
+  --color-cubist: #3E5F70;
+  --color-olive: #55602F;
+  --color-on-accent: #F3EBD8;
+}
+
+.dark {
+  --color-paper: #1A1511;
+  --color-paper-deep: #251E17;
+  --color-ink: #F0E6D0;
+  --color-ochre: #FBBF24;
+  --color-terracotta: #E08A5F;
+  --color-cubist: #8FB0C4;
+  --color-olive: #A3AD6B;
+  --color-on-accent: #1A1511;
+}
+
+/* Nuxt-UI-Semantik zentral auf die kubistische Palette mappen.
+   Komponenten nutzen weiter semantic tokens (bg-default, text-muted, ...),
+   ein Farbwechsel bleibt eine zentrale Angelegenheit (plan.md 4.3).
+   --ui-primary bleibt beim Nuxt-UI-Pendant (amber, siehe app.config.ts). */
+:root {
+  --ui-bg: var(--color-paper);
+  --ui-bg-muted: var(--color-paper-deep);
+  --ui-bg-elevated: var(--color-paper-deep);
+  --ui-bg-accented: var(--color-paper-deep);
+  --ui-text: var(--color-ink);
+  --ui-text-muted: color-mix(in srgb, var(--color-ink) 75%, transparent);
+  --ui-text-dimmed: color-mix(in srgb, var(--color-ink) 55%, transparent);
+  --ui-text-highlighted: var(--color-ink);
+  --ui-text-inverted: var(--color-on-accent);
+  --ui-border: color-mix(in srgb, var(--color-ink) 30%, transparent);
+  --ui-border-muted: color-mix(in srgb, var(--color-ink) 18%, transparent);
+  --ui-border-accented: color-mix(in srgb, var(--color-ink) 45%, transparent);
+}
+
+/* Harte, versetzte Schatten ohne Weichzeichner — Plakat-Optik.
+   Als Utilities, damit Komponenten sie wie Tailwind-Klassen nutzen. */
+@utility shadow-hard {
+  box-shadow: 5px 5px 0 0 var(--color-ink);
+}
+
+@utility shadow-hard-sm {
+  box-shadow: 3px 3px 0 0 var(--color-ink);
+}
+
+@utility shadow-hard-lg {
+  box-shadow: 8px 8px 0 0 var(--color-ink);
+}
+
+/* Papier-Leinwand: warmer Grund + feine diagonale Schraffur (kubistische
+   Leinwand-Anmutung). Bewusst eine eigene Klasse: Gradient-Muster sind als
+   Tailwind-Arbitrary-Values unlesbar. */
+.cubist-canvas {
+  background-color: var(--color-paper);
+  background-image: repeating-linear-gradient(
+    45deg,
+    color-mix(in srgb, var(--color-ink) 5%, transparent) 0 1px,
+    transparent 1px 16px
+  );
+}
+
+/* Facetten-Streifen: Zahnreihen-Dekor aus Ochre/Terracotta-Dreiecken. */
+.facet-strip {
+  height: 14px;
+  background:
+    conic-gradient(from 135deg at 50% 100%, var(--color-ochre) 90deg, transparent 0) 0 0 / 28px 14px repeat-x,
+    conic-gradient(from -45deg at 50% 0, var(--color-terracotta) 90deg, transparent 0) 14px 0 / 28px 14px repeat-x;
+}
+
+/* Laufband-Animation (MarqueeBand). Nur mit motion-safe nutzen. */
+@keyframes cubist-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 @layer base {
@@ -69,6 +153,8 @@
 
 .content-body h2 {
   margin: 2rem 0 0.75rem;
+  border-bottom: 2px solid color-mix(in srgb, var(--color-ink) 20%, transparent);
+  padding-bottom: 0.375rem;
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--ui-text);

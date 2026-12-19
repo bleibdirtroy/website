@@ -20,7 +20,7 @@ function onClick() {
 <template>
   <a
     :href="switchLocalePath(otherLocale)"
-    class="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-medium text-muted transition-colors hover:text-primary"
+    class="inline-flex items-center gap-1.5 border-2 border-ink bg-paper px-2 py-1 font-display text-sm font-bold uppercase tracking-wide shadow-hard-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-hard"
     :aria-label="t('language')"
     @click="onClick"
   >

@@ -29,7 +29,8 @@
     "featuredCta": "Alle Projekte",
     "ctaTitle": "Lust auf Austausch?",
     "ctaText": "Ob Projektidee, Frage zu einem meiner Projekte oder einfach Hallo sagen — ich freue mich auf deine Nachricht.",
-    "ctaButton": "E-Mail schreiben"
+    "ctaButton": "E-Mail schreiben",
+    "marquee": "Software Engineering|CI/CD|Flutter|TypeScript|Self-Hosting|Kubismus|Code mit Haltung"
   },
   "about": {
     "timelineTitle": "Werdegang"

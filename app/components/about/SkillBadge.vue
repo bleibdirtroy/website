@@ -5,5 +5,7 @@ defineProps<{
 </script>
 
 <template>
-  <UBadge variant="subtle" color="primary" size="lg">{{ label }}</UBadge>
+  <UBadge variant="outline" color="neutral" size="lg" class="border-ink text-default">
+    {{ label }}
+  </UBadge>
 </template>

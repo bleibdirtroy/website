@@ -17,9 +17,14 @@ useSeoMeta({
   <div v-if="doc" class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
     <SectionHeading :title="doc.title" :description="doc.description" />
 
-    <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-      <UCard v-for="item in doc.items || []" :key="item.name" data-reveal>
-        <h2 class="text-xl font-semibold">{{ item.name }}</h2>
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-3 [&>*:nth-child(odd)]:rotate-[-1deg] [&>*:nth-child(even)]:rotate-[1deg]">
+      <UCard
+        v-for="item in doc.items || []"
+        :key="item.name"
+        data-reveal
+        class="border-2 border-ink bg-paper shadow-hard-sm transition-shadow duration-200 hover:shadow-hard"
+      >
+        <h2 class="font-display text-xl font-bold uppercase tracking-tight">{{ item.name }}</h2>
         <p class="mt-3 text-muted">{{ item.text }}</p>
       </UCard>
     </div>

@@ -17,6 +17,7 @@ const { t } = useI18n()
       :label="t('projects.filterAll')"
       :variant="modelValue === '' ? 'solid' : 'outline'"
       size="sm"
+      class="border-2 border-ink"
       @click="emit('update:modelValue', '')"
     />
     <UButton
@@ -25,6 +26,7 @@ const { t } = useI18n()
       :label="tag"
       :variant="modelValue === tag ? 'solid' : 'outline'"
       size="sm"
+      class="border-2 border-ink"
       @click="emit('update:modelValue', tag)"
     />
   </div>

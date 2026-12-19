@@ -33,7 +33,7 @@ useSeoMeta({
       class="mb-8"
     />
 
-    <h1 class="text-4xl font-bold">{{ doc.title }}</h1>
+    <h1 class="font-display text-4xl font-bold uppercase leading-none tracking-tight [text-shadow:3px_3px_0_var(--color-ochre)]">{{ doc.title }}</h1>
     <p class="mt-3 text-lg text-muted">{{ doc.description }}</p>
     <TagList v-if="doc.tags?.length" :tags="doc.tags" class="mt-4" />
 
@@ -41,7 +41,7 @@ useSeoMeta({
       v-if="doc.image"
       :src="doc.image"
       :alt="doc.title"
-      class="mt-8 rounded-xl"
+      class="mt-8 border-2 border-ink shadow-hard"
       loading="lazy"
     >
 
@@ -58,6 +58,7 @@ useSeoMeta({
         :label="t('projects.repository')"
         icon="i-lucide-github"
         variant="outline"
+        class="border-2 border-ink shadow-hard-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-hard"
       />
       <UButton
         v-if="doc.demo"
@@ -67,6 +68,7 @@ useSeoMeta({
         :label="t('projects.demo')"
         icon="i-lucide-external-link"
         variant="outline"
+        class="border-2 border-ink shadow-hard-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-hard"
       />
     </div>
   </article>

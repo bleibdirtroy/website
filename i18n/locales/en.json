@@ -29,7 +29,8 @@
     "featuredCta": "All projects",
     "ctaTitle": "Want to get in touch?",
     "ctaText": "Whether it's a project idea, a question about one of my projects or just saying hi — I look forward to your message.",
-    "ctaButton": "Write an email"
+    "ctaButton": "Write an email",
+    "marquee": "Software Engineering|CI/CD|Flutter|TypeScript|Self-Hosting|Cubism|Code with attitude"
   },
   "about": {
     "timelineTitle": "Career timeline"
