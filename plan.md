@@ -93,7 +93,7 @@ Alle Routen existieren in beiden Locales. Deutsche Pfade ohne Prefix (Default-Lo
 | `/` | `/en` | `app/pages/index.vue` | Startseite: Hero, Kurzvorstellung, Featured Projects, Call-to-Action |
 | `/ueber-mich` | `/en/about` | `app/pages/ueber-mich.vue` | Ausführliche Bio, Werdegang, Timeline |
 | `/projekte` | `/en/projects` | `app/pages/projekte/index.vue` | Übersicht aller Projekte (Filter/Kategorien) |
-| `/projekte/[slug]` | `/en/projects/[slug]` | `app/pages/projekte/[slug].vue` | Projekt-Detailseite (aus Nuxt Content) |
+| `/projekte/[slug]` | `/en/projekte/[slug]` | `app/pages/projekte/[slug].vue` | Projekt-Detailseite (aus Nuxt Content) |
 | `/faehigkeiten` | `/en/skills` | `app/pages/faehigkeiten.vue` | Skills, Technologien, Werkzeuge |
 | `/erfolge` | `/en/achievements` | `app/pages/erfolge.vue` | Erfolge, Zertifizierungen, Auszeichnungen, Meilensteine |
 | `/hobbies` | `/en/hobbies` | `app/pages/hobbies.vue` | Hobbies und Interessen außerhalb der Arbeit |
@@ -101,7 +101,9 @@ Alle Routen existieren in beiden Locales. Deutsche Pfade ohne Prefix (Default-Lo
 | `/impressum` | `/en/imprint` | `app/pages/impressum.vue` | Impressum (rechtliche Texte ggf. nur auf Deutsch, dann Hinweis auf EN-Seite) |
 | `/datenschutz` | `/en/privacy` | `app/pages/datenschutz.vue` | Datenschutzerklärung (dto.) |
 
-Die Zuordnung DE-Pfad ↔ EN-Pfad wird zentral in der i18n-Konfiguration (`nuxt.config.ts` → `i18n.pages`) definiert, damit der Language Switcher immer auf die korrekte Übersetzungsseite führt.
+Die Zuordnung DE-Pfad ↔ EN-Pfad wird pro Seite via `definePageMeta({ i18n: { paths: { de, en } } })` definiert (i18n v10), damit der Language Switcher immer auf die korrekte Übersetzungsseite führt.
+
+**Ausnahme Projekt-Detailseiten**: Dort werden die Standard-Pfade verwendet (`/projekte/:slug` und `/en/projekte/:slug`), weil Custom Paths auf dynamischen Routen mit @nuxtjs/i18n v10 + vue-router 5 nicht korrekt aufgelöst werden (Parameter wird escaped, Route 404). Statische Seiten nutzen weiterhin eigene englische Slugs.
 
 ### 3.2 Nuxt Content Struktur
 
@@ -143,6 +145,8 @@ featured: true                        # auf Startseite hervorheben?
 status: "abgeschlossen"               # "abgeschlossen" | "in-arbeit" | "archiviert"
 ---
 ```
+
+**Wichtig — Custom Fields brauchen ein zod-Schema**: Nuxt Content v3 verwirft Frontmatter-Felder, die nicht in `content.config.ts` deklariert sind (Seiten zeigen dann nur Titel/Beschreibung, aber z.B. keine Timeline- oder Item-Einträge). Alle verwendeten Custom Fields (`timeline`, `categories`, `items`, `tags`, `date`, `image`, `repo`, `demo`, `featured`, `status`) sind dort im Collection-Schema definiert. Bei neuen Frontmatter-Feldern muss das Schema erweitert werden.
 
 ### 3.3 Komponenten-Struktur
 
@@ -205,7 +209,7 @@ app/
 
 ### 4.3 Farbgebung & Theming
 - **Zentrale Stelle für das Farbschema** (ausdrücklicher Wunsch von Adrian): Das komplette Farbschema soll an **einer Stelle** schnell anpassbar sein. Konkret:
-  - `app.config.ts` → `ui.colors.primary` (und ggf. `neutral`) auf eine Tailwind-Farbpalette setzen (Start: **Petrol/Blau**, z.B. `teal` oder eine custom Palette)
+  - `app/app.config.ts` → `ui.colors.primary` (und ggf. `neutral`) auf eine Tailwind-Farbpalette setzen (Start: **Petrol/Blau**, z.B. `teal` oder eine custom Palette)
   - Eigene Akzent-Farben als **CSS-Variablen in `app/assets/css/main.css`** definieren (`:root { --color-brand: ... }` inkl. Dark-Mode-Überschreibung unter `.dark`)
   - **Verbot**: Farben hart in Komponenten zu codieren. Komponenten nutzen ausschließlich semantic tokens (`text-primary`, `bg-elevated`, `border-muted`, `text-default` etc.) und die zentralen CSS-Variablen. Ein Farbwechsel darf nie das Anfassen einzelner Komponenten erfordern.
 - Start-Farbe: gedecktes **Petrol/Blau** — nicht das Standard-Nuxt-Grün.
@@ -236,6 +240,12 @@ Die Website soll sich **polished und modern** anfühlen — mit schönen, flüss
 - **SSR-Konformität**: Inhalte müssen **ohne JavaScript vollständig sichtbar** sein (Progressive Enhancement: Animationen als Enhancement, nicht als Voraussetzung). Kein versteckter Content, der erst per JS eingeblendet wird und bei deaktiviertem JS unsichtbar bleibt.
 - **Reduced Motion**: `@media (prefers-reduced-motion: reduce)` konsequent respektieren — alle Scroll- und Eingangsanimationen dann deaktivieren, Inhalte sofort sichtbar (siehe auch 5.3).
 - **Anti-Slop**: Keine verspielten/übertriebenen Effekte (keine springenden Elemente, keine Parallax-Exzesse, keine endlosen Loop-Animationen). Motion soll führen und variieren, nicht ablenken.
+
+### 4.7 Tailwind-First (verbindlich, Vorgabe von Adrian)
+- **So wenig eigenes CSS wie möglich.** Styles ausschließlich als Tailwind-Utilities in den Komponenten. Eigenes CSS nur für Design-Tokens (`@theme` in `main.css`) und minimale Base-Styles (`@layer base`).
+- **Animationen** (4.6) laufen **ohne JavaScript** über CSS scroll-driven animations (`animation-timeline: view()`), gekapselt in `@supports` + `prefers-reduced-motion: no-preference` in `main.css`. Browser ohne Support und Reduced-Motion-Nutzer sehen alle Inhalte sofort ohne Animation. Elemente werden über `data-reveal`-/`data-reveal-line`-Attribute markiert. Es gibt bewusst keinen JS-Mechanismus, der Inhalte verstecken könnte.
+- **Markdown-Typografie** über `@tailwindcss/typography` (`prose`-Klassen) statt eigener CSS-Regeln. Paket ist nachzuinstallieren (nur durch Adrian); bis dahin existiert ein Übergangsblock `.content-body` in `main.css`, der danach entfernt wird.
+- Keine ungenutzten CSS-Variablen oder Klassen hinterlassen.
 
 ---
 
@@ -342,8 +352,8 @@ Subagenten sind **kein Selbstzweck**: Sie lohnen sich nur für Arbeitspakete, di
 1. **Phase 1 — Fundament**
    - `app.vue` mit `<UApp>` wrapper einrichten
    - `app/assets/css/main.css` mit Tailwind + Nuxt UI imports + zentrale CSS-Farbvariablen
-   - `app.config.ts` mit Theme (Primary Color Petrol/Blau, Fonts)
-   - **`@nuxtjs/i18n` konfigurieren**: Locales `de`/`en`, `detectBrowserLanguage`, lokalisierte Routen (Mapping aus 3.1), `i18n/locales/de.json` + `en.json` anlegen
+   - `app/app.config.ts` mit Theme (Primary Color Petrol/Blau, Fonts)
+   - **`@nuxtjs/i18n` konfigurieren**: Locales `de`/`en`, `detectBrowserLanguage`, `i18n/locales/de.json` + `en.json` anlegen; lokalisierte Pfade pro Seite via `definePageMeta` (Mapping aus 3.1)
    - **`@nuxtjs/sitemap` und `@nuxt/fonts` sind bereits in `nuxt.config.ts` registriert** — nur noch modul-spezifische Optionen setzen (z.B. `site.url` für Sitemap)
    - Default-Layout mit Header (inkl. Language Switcher) + Footer
 
@@ -409,7 +419,7 @@ Die Website ist fertig, wenn die folgenden Kriterien erfüllt sind. **Hinweis zu
 - [ ] Alle Routes aus Abschnitt 3.1 existieren und mit Inhalt gefüllt sind — **in beiden Sprachen (DE + EN)**
 - [ ] **Fehlerseite** (`app/error.vue`) vorhanden: 404 und allgemeine Fehler zweisprachig abgefangen*, mit Link zur Startseite, keine Stacktraces im Production-Modus
 - [ ] Language Switcher funktioniert*: wechselt zwischen DE und EN auf der jeweils korrekten Übersetzungsseite; Browser-Sprache wird beim ersten Besuch erkannt
-- [ ] Farbschema zentral an einer Stelle anpassbar (app.config.ts + CSS-Variablen in main.css), Start: Petrol/Blau
+- [ ] Farbschema zentral an einer Stelle anpassbar (app/app.config.ts + CSS-Variablen in main.css), Start: Petrol/Blau
 - [ ] Mobile First umgesetzt* — auf dem Smartphone (390px) und Desktop (1440px) gut nutzbar
 - [ ] Dark Mode auf allen Seiten funktioniert*
 - [ ] **Animationen***: Scroll-animierte Timeline auf `/ueber-mich` funktioniert flüssig; Section-Eingänge und Hover-States sind dezent und polished; bei `prefers-reduced-motion` sind alle Animationen deaktiviert und Inhalte sofort sichtbar; Inhalte sind auch ohne JavaScript vollständig sichtbar
@@ -428,7 +438,7 @@ Die Website ist fertig, wenn die folgenden Kriterien erfüllt sind. **Hinweis zu
 
 ## 10. Entscheidungen von Adrian (verbindlich, nicht mehr offen)
 
-1. **Primary Color**: Start mit **Petrol/Blau**. Das Farbschema muss **zentral an einer Stelle** schnell anpassbar sein (Umsetzung: `app.config.ts` + CSS-Variablen in `main.css`, siehe 4.3) — kein hart codiertes Farbwert in Komponenten.
+1. **Primary Color**: Start mit **Petrol/Blau**. Das Farbschema muss **zentral an einer Stelle** schnell anpassbar sein (Umsetzung: `app/app.config.ts` + CSS-Variablen in `main.css`, siehe 4.3) — kein hart codiertes Farbwert in Komponenten.
 2. **Sprache**: **Deutsch und Englisch** über `@nuxtjs/i18n` (installiert). Language Switcher auf der Seite, Browser-Sprache wird automatisch übernommen (mit Cookie für manuelle Auswahl). Details in Abschnitt 2 (i18n) und 3.1/3.2.
 3. **Kontakt**: **Kein Kontaktformular**, nur E-Mail + Social Links. Ziel-Adresse: **`adriangermeck@mailbox.org`**. Die E-Mail-Adresse muss **scraper-sicher** eingebunden werden (Server-Route mit `mailto:`-Redirect, siehe 5.4) — nicht als Klartext im HTML.
 4. **Inhalte**: Adrians **Lebenslauf liegt vor** als `public/images/lebenslauf/page_1.jpg` + `page_2.jpg`. Er dient **ausschließlich als Referenz** für die Inhalte (Werdegang, Fähigkeiten, Projekte, Erfolge) — wird **nicht** auf der Website eingebettet. Nach der Extraktion aus `public/` entfernen (Privacy, siehe 6.1).

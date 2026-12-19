@@ -1,0 +1,66 @@
+{
+  "skipToContent": "Skip to content",
+  "menu": "Open menu",
+  "close": "Close",
+  "language": "Switch language",
+  "colorMode": "Toggle color scheme",
+  "navigation": "Main navigation",
+  "nav": {
+    "home": "Home",
+    "about": "About me",
+    "projects": "Projects",
+    "skills": "Skills",
+    "achievements": "Achievements",
+    "hobbies": "Hobbies",
+    "contact": "Contact"
+  },
+  "home": {
+    "heroKicker": "M.Sc. Software Engineer",
+    "heroTitle": "Hi, I'm Adrian Germeck.",
+    "heroText": "I build cross-platform applications, automate CI/CD processes and self-host my projects on my own infrastructure. Currently working as a Software Engineer at TARA Systems in Munich.",
+    "heroCtaProjects": "View projects",
+    "heroCtaContact": "Get in touch",
+    "aboutTitle": "Who I am",
+    "aboutText": "Software engineer with a master's degree from Munich University of Applied Sciences (grade 1.4). I work on CI/CD, IT infrastructure and AI-based solutions — and on my own servers and software projects in my free time.",
+    "aboutCta": "More about me",
+    "featuredTitle": "Featured projects",
+    "featuredText": "A selection of projects from university, freelancing and my own development work.",
+    "featuredCta": "All projects",
+    "ctaTitle": "Want to get in touch?",
+    "ctaText": "Whether it's a project idea, a question about one of my projects or just saying hi — I look forward to your message.",
+    "ctaButton": "Write an email"
+  },
+  "about": {
+    "timelineTitle": "Career timeline"
+  },
+  "projects": {
+    "pageDescription": "Projects from university, freelancing and my own development work — from OCR apps to IoT platforms.",
+    "filterAll": "All",
+    "backToOverview": "Back to overview",
+    "technologies": "Technologies",
+    "repository": "Repository",
+    "demo": "Live demo",
+    "status": {
+      "abgeschlossen": "Completed",
+      "in-arbeit": "In progress",
+      "archiviert": "Archived"
+    }
+  },
+  "contact": {
+    "emailButton": "Write an email",
+    "emailHint": "The link opens your email client. The address is resolved server-side on click and never appears in the page source.",
+    "socialTitle": "Social media"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "imprint": "Imprint",
+    "privacy": "Privacy policy"
+  },
+  "error": {
+    "title404": "Page not found",
+    "text404": "The requested page does not exist or has been moved.",
+    "titleGeneric": "An error occurred",
+    "textGeneric": "Something went wrong while loading this page. Please try again later.",
+    "backHome": "Back to home"
+  }
+}

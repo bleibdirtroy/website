@@ -1,0 +1,66 @@
+{
+  "skipToContent": "Zum Inhalt springen",
+  "menu": "Menü öffnen",
+  "close": "Schließen",
+  "language": "Sprache wechseln",
+  "colorMode": "Farbschema wechseln",
+  "navigation": "Hauptnavigation",
+  "nav": {
+    "home": "Start",
+    "about": "Über mich",
+    "projects": "Projekte",
+    "skills": "Fähigkeiten",
+    "achievements": "Erfolge",
+    "hobbies": "Hobbies",
+    "contact": "Kontakt"
+  },
+  "home": {
+    "heroKicker": "M.Sc. Software Engineer",
+    "heroTitle": "Hallo, ich bin Adrian Germeck.",
+    "heroText": "Ich entwickle plattformübergreifende Anwendungen, automatisiere CI/CD-Prozesse und hoste meine Projekte auf eigener Infrastruktur. Aktuell arbeite ich als Software Engineer bei TARA Systems in München.",
+    "heroCtaProjects": "Projekte ansehen",
+    "heroCtaContact": "Kontakt aufnehmen",
+    "aboutTitle": "Wer ich bin",
+    "aboutText": "Software Engineer mit Masterabschluss der Hochschule München (Note 1,4). Ich arbeite an CI/CD, IT-Infrastruktur und KI-basierten Lösungen — und in meiner Freizeit an eigenen Servern und Softwareprojekten.",
+    "aboutCta": "Mehr über mich",
+    "featuredTitle": "Ausgewählte Projekte",
+    "featuredText": "Eine Auswahl von Projekten aus Studium, Freelancing und eigener Entwicklung.",
+    "featuredCta": "Alle Projekte",
+    "ctaTitle": "Lust auf Austausch?",
+    "ctaText": "Ob Projektidee, Frage zu einem meiner Projekte oder einfach Hallo sagen — ich freue mich auf deine Nachricht.",
+    "ctaButton": "E-Mail schreiben"
+  },
+  "about": {
+    "timelineTitle": "Werdegang"
+  },
+  "projects": {
+    "pageDescription": "Projekte aus Studium, Freelancing und eigener Entwicklung — von OCR-Apps bis IoT-Plattformen.",
+    "filterAll": "Alle",
+    "backToOverview": "Zurück zur Übersicht",
+    "technologies": "Technologien",
+    "repository": "Repository",
+    "demo": "Live-Demo",
+    "status": {
+      "abgeschlossen": "Abgeschlossen",
+      "in-arbeit": "In Arbeit",
+      "archiviert": "Archiviert"
+    }
+  },
+  "contact": {
+    "emailButton": "E-Mail schreiben",
+    "emailHint": "Der Link öffnet dein E-Mail-Programm. Die Adresse wird erst beim Klick serverseitig aufgelöst und erscheint nicht im Seitenquelltext.",
+    "socialTitle": "Social Media"
+  },
+  "footer": {
+    "rights": "Alle Rechte vorbehalten.",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz"
+  },
+  "error": {
+    "title404": "Seite nicht gefunden",
+    "text404": "Die angeforderte Seite existiert nicht oder wurde verschoben.",
+    "titleGeneric": "Ein Fehler ist aufgetreten",
+    "textGeneric": "Beim Laden der Seite ist ein Fehler aufgetreten. Bitte versuche es später erneut.",
+    "backHome": "Zur Startseite"
+  }
+}
