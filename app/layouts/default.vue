@@ -14,5 +14,7 @@
     </main>
 
     <AppFooter />
+
+    <PartyOverlay />
   </div>
 </template>

@@ -246,6 +246,7 @@ Die Website soll sich **polished und modern** anfühlen — mit schönen, flüss
 - **Animationen** (4.6) laufen **ohne JavaScript** über CSS scroll-driven animations (`animation-timeline: view()`), gekapselt in `@supports` + `prefers-reduced-motion: no-preference` in `main.css`. Browser ohne Support und Reduced-Motion-Nutzer sehen alle Inhalte sofort ohne Animation. Elemente werden über `data-reveal`-/`data-reveal-line`-Attribute markiert. Es gibt bewusst keinen JS-Mechanismus, der Inhalte verstecken könnte.
 - **Markdown-Typografie** über `@tailwindcss/typography` (`prose`-Klassen) statt eigener CSS-Regeln. Paket ist nachzuinstallieren (nur durch Adrian); bis dahin existiert ein Übergangsblock `.content-body` in `main.css`, der danach entfernt wird.
 - Keine ungenutzten CSS-Variablen oder Klassen hinterlassen.
+- **Ausnahme Party-Modus** (Wunsch von Adrian): Opt-in über einen Party-Button im Header (`usePartyMode`, Zustand in localStorage). Tanzende Überschriften, Regenbogen-Farben, rotierende Bilder, schwebende Icons. Das zugehörige CSS liegt bewusst als ein gebündelter Block unter `.party-mode` in `main.css` — die einzige bewusste Abweichung von Tailwind-First und Anti-Slop, nur bei expliziter Aktivierung.
 
 ---
 
@@ -289,7 +290,7 @@ Die Website soll sich **polished und modern** anfühlen — mit schönen, flüss
   - Keine externen Font-CDNs (Fonts lokal hosten via `@nuxt/fonts`)
   - Kein Tracking ohne Consent
   - Impressum und Datenschutzerklärung als eigene Seiten (`/impressum`, `/datenschutz`) — **in Deutschland pflicht**!
-- [ ] **E-Mail-Adresse scraper-sicher** (ausdrücklicher Wunsch von Adrian): Die Adresse **`adriangermeck@mailbox.org`** darf **nicht im HTML-Quelltext** stehen (keine Klartext-`mailto:`-Links, keine Adresse in sichtbaren Texten). Gewünschter Schutz: normale Besucher können mit einem Klick eine Mail schreiben, Bots/Scraper finden die Adresse nicht automatisiert. Umsetzung als **Server-Route mit Redirect** (passt zur SSR-Strategie):
+- [ ] **E-Mail-Adresse scraper-sicher** (ausdrücklicher Wunsch von Adrian, mit rechtlicher Ausnahme): Die Adresse **`adriangermeck@mailbox.org`** soll auf den Marketing-Seiten **nicht im HTML-Quelltext** stehen (keine Klartext-`mailto:`-Links). **Ausnahme (Entscheidung von Adrian, Dez. 2026): In Impressum und Datenschutzerklärung steht die Adresse im Klartext** — § 5 Abs. 1 Nr. 2 DDG und Art. 13 DSGVO verlangen die klare Angabe; der Scraper-Schutz darf die Rechtspflicht nicht unterlaufen. Auf der Kontaktseite bleibt der Schutz aktiv. Umsetzung als **Server-Route mit Redirect** (passt zur SSR-Strategie):
   - Server-Route z.B. `server/routes/mail.ts` (oder `/api/contact`), die per `sendRedirect` auf `mailto:adriangermeck@mailbox.org` weiterleitet
   - Die Adresse liegt dabei nur serverseitig — als Default in der Server-Route hinterlegt, überschreibbar über `NUXT_CONTACT_EMAIL`-Env-Variable (nie im Client-Bundle)
   - Im Frontend verlinkt der Kontakt-Button auf die Server-Route (`/mail`) statt auf `mailto:` — im HTML erscheint nur `/mail`, nie die Adresse
@@ -440,7 +441,7 @@ Die Website ist fertig, wenn die folgenden Kriterien erfüllt sind. **Hinweis zu
 
 1. **Primary Color**: Start mit **Petrol/Blau**. Das Farbschema muss **zentral an einer Stelle** schnell anpassbar sein (Umsetzung: `app/app.config.ts` + CSS-Variablen in `main.css`, siehe 4.3) — kein hart codiertes Farbwert in Komponenten.
 2. **Sprache**: **Deutsch und Englisch** über `@nuxtjs/i18n` (installiert). Language Switcher auf der Seite, Browser-Sprache wird automatisch übernommen (mit Cookie für manuelle Auswahl). Details in Abschnitt 2 (i18n) und 3.1/3.2.
-3. **Kontakt**: **Kein Kontaktformular**, nur E-Mail + Social Links. Ziel-Adresse: **`adriangermeck@mailbox.org`**. Die E-Mail-Adresse muss **scraper-sicher** eingebunden werden (Server-Route mit `mailto:`-Redirect, siehe 5.4) — nicht als Klartext im HTML.
+3. **Kontakt**: **Kein Kontaktformular**, nur E-Mail + Social Links. Ziel-Adresse: **`adriangermeck@mailbox.org`**. Die E-Mail-Adresse wird auf der Kontaktseite **scraper-sicher** eingebunden (Server-Route mit `mailto:`-Redirect, siehe 5.4). **Rechtliche Ausnahme (Dez. 2026): In Impressum und Datenschutzerklärung steht die Adresse im Klartext** — das schreibt § 5 Abs. 1 Nr. 2 DDG bzw. Art. 13 DSGVO vor; Rechtscompliance hat Vorrang vor Scraper-Schutz.
 4. **Inhalte**: Adrians **Lebenslauf liegt vor** als `public/images/lebenslauf/page_1.jpg` + `page_2.jpg`. Er dient **ausschließlich als Referenz** für die Inhalte (Werdegang, Fähigkeiten, Projekte, Erfolge) — wird **nicht** auf der Website eingebettet. Nach der Extraktion aus `public/` entfernen (Privacy, siehe 6.1).
 5. **Tiptap-Dependencies**: Vorerst **ignorieren** — nicht entfernen, nicht verwenden. Kein Teil des Scopes.
 6. **Rendering**: SSR als Default, client-seitig nur wenn unumgänglich.

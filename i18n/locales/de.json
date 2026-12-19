@@ -5,6 +5,7 @@
   "language": "Sprache wechseln",
   "colorMode": "Farbschema wechseln",
   "navigation": "Hauptnavigation",
+  "party": "Party-Modus umschalten",
   "nav": {
     "home": "Start",
     "about": "Über mich",
@@ -48,7 +49,7 @@
   },
   "contact": {
     "emailButton": "E-Mail schreiben",
-    "emailHint": "Der Link öffnet dein E-Mail-Programm. Die Adresse wird erst beim Klick serverseitig aufgelöst und erscheint nicht im Seitenquelltext.",
+    "emailHint": "Schreib mir einfach eine Nachricht — ich freue mich auf deine Ideen und antworte so schnell wie möglich.",
     "socialTitle": "Social Media"
   },
   "footer": {

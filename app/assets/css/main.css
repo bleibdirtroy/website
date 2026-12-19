@@ -117,3 +117,88 @@
   padding: 0.125rem 0.375rem;
   font-size: 0.875em;
 }
+
+/* === Party-Modus (opt-in ueber den Party-Button im Header) ===
+   Bewusst verspielte Ausnahme von den Anti-Slop- und Tailwind-First-Regeln:
+   ein gebündelter Block, der nur bei .party-mode auf <html> greift.
+   Aktivierung ist ausdrücklicher Nutzer-Wunsch, daher gilt hier auch
+   prefers-reduced-motion nicht als Blocker — der Modus ist jederzeit
+   über denselben Button wieder aus schaltbar. */
+.party-mode body {
+  background: linear-gradient(120deg, #ff5f6d, #ffc371, #47cf73, #3b82f6, #a855f7, #ff5f6d);
+  background-size: 400% 400%;
+  animation: party-bg 12s linear infinite;
+}
+
+.party-mode header,
+.party-mode main,
+.party-mode footer {
+  animation: party-hue 6s linear infinite;
+}
+
+.party-mode h1,
+.party-mode h2,
+.party-mode h3 {
+  background: linear-gradient(90deg, #ff5f6d, #ffc371, #47cf73, #3b82f6, #a855f7, #ff5f6d);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: party-dance 0.9s ease-in-out infinite alternate, party-rainbow 4s linear infinite;
+}
+
+.party-mode a,
+.party-mode button {
+  animation: party-wiggle 0.7s ease-in-out infinite alternate;
+}
+
+.party-mode img {
+  animation: party-spin 5s linear infinite;
+}
+
+.party-mode [data-reveal] {
+  animation: party-bounce 1s ease-in-out infinite alternate;
+}
+
+.party-float {
+  animation-name: party-float;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes party-bg {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 400% 50%; }
+}
+
+@keyframes party-hue {
+  to { filter: hue-rotate(360deg); }
+}
+
+@keyframes party-dance {
+  from { transform: rotate(-4deg) translateY(0); }
+  to { transform: rotate(4deg) translateY(-8px); }
+}
+
+@keyframes party-rainbow {
+  to { background-position: 300% 0; }
+}
+
+@keyframes party-wiggle {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(3deg); }
+}
+
+@keyframes party-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes party-bounce {
+  from { transform: translateY(0) rotate(-1deg); }
+  to { transform: translateY(-12px) rotate(1deg); }
+}
+
+@keyframes party-float {
+  from { transform: translateY(0) rotate(0deg); opacity: 1; }
+  to { transform: translateY(-120vh) rotate(360deg); opacity: 0.2; }
+}

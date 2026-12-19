@@ -27,6 +27,15 @@ export default defineNuxtConfig({
     ],
   },
 
+  // Icons lokal aus @iconify-json/lucide bündeln — niemals externe Icon-API
+  // kontaktieren (Datenschutz, plan.md 5.4). Paket muss installiert sein,
+  // sonst schlagen fallbackToApi:false und serverBundle fehl.
+  icon: {
+    provider: 'server',
+    fallbackToApi: false,
+    serverBundle: { collections: ['lucide'] },
+  },
+
   i18n: {
     strategy: 'prefix_except_default',
     defaultLocale: 'de',
