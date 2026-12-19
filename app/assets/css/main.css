@@ -19,6 +19,8 @@
   --color-cubist: #3E5F70;
   --color-olive: #55602F;
   --color-on-accent: #F3EBD8;
+  /* Riss-Grund hinter den Portrait-Splittern (in beiden Modi dunkel) */
+  --color-crack: #17110D;
 }
 
 .dark {
@@ -85,10 +87,35 @@
     conic-gradient(from -45deg at 50% 0, var(--color-terracotta) 90deg, transparent 0) 14px 0 / 28px 14px repeat-x;
 }
 
+/* Dunkler Riss-Grund hinter den Portrait-Splittern: die Fugen zwischen
+den Splittern lesen sich als tiefe Bruchlinien (echtes Bruchglas).
+   Als ::before statt Div, damit :first-of-type der Splitter erhalten bleibt. */
+.cubist-portrait::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-crack);
+}
+
 /* Laufband-Animation (MarqueeBand). Nur mit motion-safe nutzen. */
 @keyframes cubist-marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
+}
+
+/* Schwebende Facetten um das Portrait. Nur mit motion-safe nutzen. */
+@keyframes cubist-float {
+  from { transform: translateY(0) rotate(-8deg); }
+  to { transform: translateY(-14px) rotate(10deg); }
+}
+
+/* Zickzack-Linie (Timeline-Verbinder) statt gerader Linie. */
+@utility line-zigzag {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--color-ink) 0 3px,
+    transparent 3px 9px
+  );
 }
 
 @layer base {
@@ -204,87 +231,134 @@
   font-size: 0.875em;
 }
 
-/* === Party-Modus (opt-in ueber den Party-Button im Header) ===
-   Bewusst verspielte Ausnahme von den Anti-Slop- und Tailwind-First-Regeln:
-   ein gebündelter Block, der nur bei .party-mode auf <html> greift.
-   Aktivierung ist ausdrücklicher Nutzer-Wunsch, daher gilt hier auch
-   prefers-reduced-motion nicht als Blocker — der Modus ist jederzeit
-   über denselben Button wieder aus schaltbar. */
-.party-mode body {
-  background: linear-gradient(120deg, #ff5f6d, #ffc371, #47cf73, #3b82f6, #a855f7, #ff5f6d);
-  background-size: 400% 400%;
-  animation: party-bg 12s linear infinite;
+/* === Normalmodus (opt-out vom Art-Modus ueber den Button im Header) ===
+   Default ist der kubistische Art-Modus; .normal-mode am Layout-Element
+   schaltet auf eine sachliche, gut lesbare Darstellung um. Die Klasse steht
+   auf dem Layout-div (nicht auf <html>), damit sie nicht mit der Dark-Mode-
+   Klasse von @nuxtjs/color-mode kollidiert. Da custom properties auf dem
+   Element aufgelöst werden, auf dem sie definiert sind, werden die --ui-*
+   Semantiken hier nochmal auf die Normal-Palette gemappt.
+   Ungelayerter CSS-Schlag nach den Tailwind-Layern, daher gewinnen diese
+   Regeln gegenueber den Utilities ohne !important. */
+.normal-mode {
+  --color-paper: #FFFFFF;
+  --color-paper-deep: #F3F4F6;
+  --color-ink: #1F2937;
+  --color-ochre: #2563EB;
+  --color-terracotta: #2563EB;
+  --color-cubist: #6B7280;
+  --color-olive: #6B7280;
+  --color-on-accent: #FFFFFF;
+  --ui-bg: var(--color-paper);
+  --ui-bg-muted: var(--color-paper-deep);
+  --ui-bg-elevated: var(--color-paper-deep);
+  --ui-bg-accented: var(--color-paper-deep);
+  --ui-text: var(--color-ink);
+  --ui-text-muted: color-mix(in srgb, var(--color-ink) 75%, transparent);
+  --ui-text-dimmed: color-mix(in srgb, var(--color-ink) 55%, transparent);
+  --ui-text-highlighted: var(--color-ink);
+  --ui-text-inverted: var(--color-on-accent);
+  --ui-border: color-mix(in srgb, var(--color-ink) 30%, transparent);
+  --ui-border-muted: color-mix(in srgb, var(--color-ink) 18%, transparent);
+  --ui-border-accented: color-mix(in srgb, var(--color-ink) 45%, transparent);
+  --ui-primary: #2563EB;
 }
 
-.party-mode header,
-.party-mode main,
-.party-mode footer {
-  animation: party-hue 6s linear infinite;
+.dark .normal-mode {
+  --color-paper: #111827;
+  --color-paper-deep: #1F2937;
+  --color-ink: #F9FAFB;
+  --color-ochre: #3B82F6;
+  --color-terracotta: #3B82F6;
+  --color-cubist: #9CA3AF;
+  --color-olive: #9CA3AF;
+  --color-on-accent: #FFFFFF;
+  --ui-primary: #3B82F6;
 }
 
-.party-mode h1,
-.party-mode h2,
-.party-mode h3 {
-  background: linear-gradient(90deg, #ff5f6d, #ffc371, #47cf73, #3b82f6, #a855f7, #ff5f6d);
-  background-size: 300% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: party-dance 0.9s ease-in-out infinite alternate, party-rainbow 4s linear infinite;
+/* Verspielte Deko abschalten */
+.normal-mode .marquee-band,
+.normal-mode .facet-decor,
+.normal-mode .facet-strip,
+.normal-mode .portrait-lines,
+.normal-mode .portrait-float,
+.normal-mode .cubist-portrait::before {
+  display: none;
 }
 
-.party-mode a,
-.party-mode button {
-  animation: party-wiggle 0.7s ease-in-out infinite alternate;
+/* Portrait: ein ruhiges, gerahmtes Foto statt Facetten */
+.normal-mode .portrait-shard {
+  display: none;
 }
 
-.party-mode img {
-  animation: party-spin 5s linear infinite;
+.normal-mode .portrait-shard:first-of-type {
+  display: block;
+  clip-path: none;
+  filter: none;
+  background-blend-mode: normal;
+  rotate: none;
+  translate: none;
 }
 
-.party-mode [data-reveal] {
-  animation: party-bounce 1s ease-in-out infinite alternate;
+.normal-mode .cubist-portrait {
+  overflow: hidden;
+  border-radius: 0.75rem;
+  filter: none;
 }
 
-.party-float {
-  animation-name: party-float;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
+.normal-mode .portrait-frame {
+  border-width: 1px;
+  border-color: var(--ui-border);
+  border-radius: 0.75rem;
 }
 
-@keyframes party-bg {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 400% 50%; }
+/* Keine Schieflagen, Schwebe- oder Skalierungs-Effekte mehr.
+   !important noetig, um auch Hover-Utilities und laufende Animationen
+   zu uebersteuern — im Normalmodus soll sich nichts bewegen. */
+.normal-mode :is(header, main, footer) * {
+  rotate: none !important;
+  translate: none !important;
+  scale: none !important;
 }
 
-@keyframes party-hue {
-  to { filter: hue-rotate(360deg); }
+.normal-mode [data-reveal],
+.normal-mode [data-reveal-line] {
+  animation: none !important;
 }
 
-@keyframes party-dance {
-  from { transform: rotate(-4deg) translateY(0); }
-  to { transform: rotate(4deg) translateY(-8px); }
+/* Ruhige Typografie: keine Versalien, keine Plakat-Schatten,
+   Textfont statt Displayfont */
+.normal-mode .uppercase {
+  text-transform: none;
 }
 
-@keyframes party-rainbow {
-  to { background-position: 300% 0; }
+.normal-mode .font-display,
+.normal-mode :is(h1, h2, h3, h4) {
+  font-family: var(--font-sans);
 }
 
-@keyframes party-wiggle {
-  from { transform: rotate(-3deg); }
-  to { transform: rotate(3deg); }
+.normal-mode :is(h1, h2, h3, h4) {
+  text-shadow: none;
 }
 
-@keyframes party-spin {
-  to { transform: rotate(360deg); }
+/* Weiche Schatten und duenne Linien statt Plakat-Optik */
+.normal-mode :is(.shadow-hard, .shadow-hard-sm, .shadow-hard-lg) {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 4px 12px rgb(0 0 0 / 0.08);
 }
 
-@keyframes party-bounce {
-  from { transform: translateY(0) rotate(-1deg); }
-  to { transform: translateY(-12px) rotate(1deg); }
+.normal-mode :is(.border-2, .border-4) {
+  border-width: 1px;
 }
 
-@keyframes party-float {
-  from { transform: translateY(0) rotate(0deg); opacity: 1; }
-  to { transform: translateY(-120vh) rotate(360deg); opacity: 0.2; }
+.normal-mode .border-ink {
+  border-color: var(--ui-border);
+}
+
+/* Leinwand ohne Schraffur, Timeline mit gerader Linie */
+.normal-mode .cubist-canvas {
+  background-image: none;
+}
+
+.normal-mode .line-zigzag {
+  background: color-mix(in srgb, var(--color-ink) 25%, transparent);
 }

@@ -20,7 +20,7 @@ defineProps<{
           stroke-width="2.5"
         />
       </svg>
-      <h1 class="font-display text-3xl font-bold uppercase leading-none tracking-tight sm:text-4xl [text-shadow:3px_3px_0_var(--color-ochre)]">
+      <h1 class="font-display text-3xl font-bold uppercase leading-none tracking-tight sm:text-4xl [text-shadow:5px_5px_0_var(--color-ochre)]">
         {{ title }}
       </h1>
     </div>

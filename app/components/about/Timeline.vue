@@ -8,8 +8,8 @@ defineProps<{
 
 <template>
   <div class="relative ml-3">
-    <!-- Verbindungslinie, waechst beim Sichtbarwerden (scale-y per Tailwind) -->
-    <div data-reveal-line class="absolute bottom-0 left-0 top-0 w-0.5 bg-ink/30" aria-hidden="true" />
+    <!-- Zickzack-Verbindungslinie, waechst beim Sichtbarwerden -->
+    <div data-reveal-line class="line-zigzag absolute bottom-0 left-0 top-0 w-[3px] opacity-40" aria-hidden="true" />
 
     <ol class="space-y-10 pl-8">
       <li

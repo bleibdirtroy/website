@@ -1,4 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+// Normalmodus (opt-out vom Art-Modus): Cookie 'normal-mode' (0/1), Klasse
+// am Layout-Element (app/layouts/default.vue), CSS unter .normal-mode in
+// app/assets/css/main.css. Button: app/components/layout/NormalModeButton.vue.
 export default defineNuxtConfig({
   modules: ['@nuxt/content', '@nuxt/ui', '@nuxt/fonts', '@nuxtjs/sitemap', '@nuxtjs/i18n', '@nuxt/eslint'],
   compatibilityDate: '2025-07-15',

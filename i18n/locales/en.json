@@ -5,7 +5,8 @@
   "language": "Switch language",
   "colorMode": "Toggle color scheme",
   "navigation": "Main navigation",
-  "party": "Toggle party mode",
+  "toNormalMode": "Normal mode",
+  "toArtMode": "Art mode",
   "nav": {
     "home": "Home",
     "about": "About me",

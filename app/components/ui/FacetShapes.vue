@@ -16,7 +16,7 @@ withDefaults(defineProps<{
     viewBox="0 0 200 200"
     fill="none"
     aria-hidden="true"
-    class="pointer-events-none"
+    class="facet-decor pointer-events-none"
   >
     <polygon
       points="20,60 90,20 110,90 45,110"
@@ -50,7 +50,7 @@ withDefaults(defineProps<{
     viewBox="0 0 120 120"
     fill="none"
     aria-hidden="true"
-    class="pointer-events-none"
+    class="facet-decor pointer-events-none"
   >
     <polygon
       points="10,10 110,30 60,110"

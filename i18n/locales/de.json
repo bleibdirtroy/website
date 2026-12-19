@@ -5,7 +5,8 @@
   "language": "Sprache wechseln",
   "colorMode": "Farbschema wechseln",
   "navigation": "Hauptnavigation",
-  "party": "Party-Modus umschalten",
+  "toNormalMode": "Normalmodus",
+  "toArtMode": "Art-Modus",
   "nav": {
     "home": "Start",
     "about": "Über mich",

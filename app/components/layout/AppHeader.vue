@@ -46,7 +46,7 @@ watch(() => route.path, () => {
       <div class="flex items-center gap-1">
         <LanguageSwitcher />
         <ColorModeToggle />
-        <PartyButton />
+        <NormalModeButton />
         <UButton
           class="lg:hidden"
           :icon="open ? 'i-lucide-x' : 'i-lucide-menu'"

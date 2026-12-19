@@ -2,17 +2,27 @@
 // Laufband aus Begriffen mit Dreiecks-Trennern — kubistisches Plakat-Zitat.
 // Rein dekorativ (aria-hidden): die Begriffe wiederholen sich endlos.
 // Animation nur mit motion-safe, bei prefers-reduced-motion steht das Band still.
-defineProps<{
+// reverse = Gegenrichtung, tone = Bandfarbe.
+withDefaults(defineProps<{
   items: string[]
-}>()
+  reverse?: boolean
+  tone?: 'ochre' | 'terracotta' | 'cubist'
+}>(), {
+  reverse: false,
+  tone: 'ochre',
+})
 </script>
 
 <template>
   <div
-    class="overflow-hidden border-y-2 border-ink bg-ochre py-3"
+    class="marquee-band overflow-hidden border-y-2 border-ink py-3"
+    :class="tone === 'ochre' ? 'bg-ochre' : tone === 'terracotta' ? 'bg-terracotta' : 'bg-cubist'"
     aria-hidden="true"
   >
-    <div class="flex w-max motion-safe:animate-[cubist-marquee_30s_linear_infinite]">
+    <div
+      class="flex w-max motion-safe:animate-[cubist-marquee_30s_linear_infinite]"
+      :style="reverse ? { animationDirection: 'reverse' } : undefined"
+    >
       <div
         v-for="copy in 2"
         :key="copy"

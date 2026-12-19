@@ -14,7 +14,7 @@ const localePath = useLocalePath()
 
       <div
         data-reveal
-        class="relative max-w-3xl -rotate-1 border-2 border-ink bg-paper p-8 shadow-hard"
+        class="relative max-w-3xl -rotate-2 border-2 border-ink bg-paper p-8 shadow-hard transition-transform duration-300 hover:rotate-0"
       >
         <SectionHeading :title="t('home.aboutTitle')" class="mb-6" />
         <p class="text-lg text-muted">{{ t('home.aboutText') }}</p>

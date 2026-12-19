@@ -13,7 +13,15 @@ const year = computed(() => {
 </script>
 
 <template>
-  <article class="flex h-full flex-col border-2 border-ink bg-paper shadow-hard transition-shadow duration-200 hover:shadow-hard-lg">
+  <article class="relative flex h-full flex-col border-2 border-ink bg-paper shadow-hard transition-all duration-200 hover:scale-[1.02] hover:shadow-hard-lg">
+    <!-- Echige Facette in der Karten-Ecke -->
+    <svg
+      viewBox="0 0 40 40"
+      aria-hidden="true"
+      class="pointer-events-none absolute right-0 top-0 z-10 h-10 w-10"
+    >
+      <polygon points="40,0 40,40 0,0" fill="var(--color-ochre)" stroke="var(--color-ink)" stroke-width="2" />
+    </svg>
     <NuxtLink
       :to="localePath({ name: 'projekte-slug', params: { slug: project.slug } })"
       class="flex h-full flex-col"
