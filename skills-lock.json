@@ -1,0 +1,33 @@
+{
+  "skills": {
+    "nuxt": {
+      "commit": "c58c556bb708349857459167935fce3d01312056",
+      "computedHash": "e5a8ab37c060456a4922dcce4b0e76a08ea32f479dcaf177f9139b4720182353",
+      "skillPath": "skills/nuxt/SKILL.md",
+      "source": "onmax/nuxt-skills",
+      "sourceType": "github"
+    },
+    "nuxt-ui": {
+      "commit": "c58c556bb708349857459167935fce3d01312056",
+      "computedHash": "e234427f27dbd30210d55d0fa55c8f713207c1dc4f919830c18ede665828c3bd",
+      "skillPath": "skills/nuxt-ui/SKILL.md",
+      "source": "onmax/nuxt-skills",
+      "sourceType": "github"
+    },
+    "shadcn-ui": {
+      "computedHash": "d659363e46aef9c468ff7b2abdb7172db1044fcf629166c24fe6275c17031bdd",
+      "source": "shadcn-tokens-ui.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://shadcn-tokens-ui.surge.sh/",
+      "wellKnownDigest": "sha256:4088b29097a0e75c0e39afac7a9d3ff61cf506f1d86f021dc7018d5d7dbbf3d4"
+    },
+    "ui-taste": {
+      "computedHash": "85da37a788dc4b5b63411e5681403d930b1077604a20497739fa05c8d21f01fc",
+      "source": "uizze.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://uizze.sh/",
+      "wellKnownDigest": "sha256:f26d607ceb3f3a6fa8c98f8dbcb2b1aeb0392de1953e826bb8893d9e49983bf9"
+    }
+  },
+  "version": 2
+}
